@@ -1,10 +1,10 @@
 {
- "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/huime180/4k_anime/main/jar/h/4k_anime_fty_merged.e829ef9cc9ea90b37988017ee24740ed.jar;md5;e829ef9cc9ea90b37988017ee24740ed",
+ "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/huime180/4k_anime/main/jar/h/4k_anime_fty_merged.bec2e855af04daf900eeefbf13406fc5.jar;md5;bec2e855af04daf900eeefbf13406fc5",
  "wallpaper": "https://动态壁纸.饭.eu.org/",
  "sites": [
   {
    "key": "点我切源",
-   "name": "豆豆┃片单 <升级弹幕>",
+   "name": "豆豆┃片单 <修复扫码Bug>",
    "type": 3,
    "api": "csp_DouDouGuard",
    "indexs": 1,
@@ -130,6 +130,16 @@
    "changeable": 1
   },
   {
+   "key": "韩剧",
+   "name": "🐱韩迷┃外剧",
+   "type": 3,
+   "api": "csp_HanquanGuard",
+   "timeout": 10,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
    "key": "光影",
    "name": "🌞光影┃不卡",
    "type": 3,
@@ -185,12 +195,14 @@
    "changeable": 1
   },
   {
-   "key": "海绵",
-   "name": "🐬海绵┃不卡",
+   "key": "花生",
+   "name": "🥜花生┃不卡",
    "type": 3,
-   "api": "csp_HmysGuard",
-   "timeout": 10,
-   "playerType": "2",
+   "api": "csp_HuashuGuard",
+   "style": {
+    "type": "rect",
+    "ratio": 1.597
+   },
    "searchable": 1,
    "quickSearch": 1,
    "changeable": 1
@@ -224,7 +236,7 @@
    "searchable": 1,
    "quickSearch": 1,
    "changeable": 0,
-   "ext": "rfOIzPkSUkANv6AT2prC8en3+TzKx9TnlT8vaY37HhtYfAQe6C5xqrVuJPhQwYV6r3eRdMBGm3Qm6Th+BushR86B6KqJGXDsHazHw7alBG/7zUxkN1tK/NypRxnpBNoeUtpw4jcCGhytI75yO4g4zG6SOPA0RSwhksM0IF2friAkrHCWoW3v+0mdw6sjz4t4XB1Df7yL/R5cfaA/5LQYq3I8OkvMrJMU9Q1P7JXwx7NSF2zTyH/ANVmZ4u5m567DW1KVG7OuQjXPjZiOXTYk0+wjpfBRTf19yIq6q/C76k2Fs80joAMPw0ueDR+QHxtuDcTom2rmHkI1Fonkzi6BotbpUcbSi4PiIgmfdbvVwhG6Z+i4nvt+IYa48l5aLA7PLgDiERpuOs31aHaXlgFswT87XyTb8QaF4CuzKWJuXptwNTjvXAS9KHdxH49Ay+hfBAB2bCvUf4CMoldF2wZUv0mI2qY966erFpOFg+FOc7t88EUH8j8ACXQtHJiKC9RQ+SaLIF0="
+   "ext": "rfOIzPkSUkANv6AT2prC8en3+Trbx4jq3i8iepe3AAlFJlcJ8nEyo7U0Zv5Ly99uvDeRbsAQwngm4DhwCew4GZ2NpO2FWja5GbiLw/2+VyOxmwVkfRMWv532AlCkEM0DUsYlqgFBirI7micJVqtVVd5RVO+OjoFt49RYjdpcwCGzZNf2zleAXOBerYWUBBYiHAcv4i9IkhbqtQRBgq93D8T/VUpyZg15mh4icjAzq6HJ3fKftkmNq95YguHZLzKbGEDahyxvIgNARifYJxRobH3iyvXchGcLgar0MU56i0oTeFRc6ThjWvJdYRkG14ULZ/+nBcQncXy23jGsvADOGlYoPtpPQAOccjnT9Q0UrQssrFfhyMAynhd5nlPX67OibRK1YBs1pV05B3ICXao4njVgOB+AbpZJjwAw7tkjLocnQhq0w5RxREH/1j8YpssxtJO1ADlPtR7A3GILhxMcEc1KgJy+LBzmZL7G+vYG3T++qkSKO6V2QFdgRLTCpSHJ"
   },
   {
    "key": "剧迷",
@@ -666,11 +678,6 @@
    "playerType": 2
   },
   {
-   "name": "牛播一",
-   "url": "http://127.0.0.1:9978/proxy?do=cctva",
-   "timeZone": "Asia/Shanghai"
-  },
-  {
    "name": "Kimentanm",
    "type": 0,
    "url": "https://ghproxy.net/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
@@ -703,5 +710,5 @@
  ],
  "_说明": "饭太硬官方配置（自动解析） + 4k_anime 线路（插在「我的云盘」之后）",
  "_4k动漫": "目录来自 https://huime180.github.io/4k_anime/anime.json（站点不含解析）；详情/播放经 Init.loader() 转发给 jar 里饭太硬原生的夸克解析（夸克登录见「我的云盘」）。本文件由 src/fetch_fty.py 自动生成。",
- "_generated_at": "2026-11-16 12:34:36 UTC"
+ "_generated_at": "2026-11-23 14:25:37 UTC"
 }
