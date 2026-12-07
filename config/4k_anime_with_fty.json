@@ -1,10 +1,10 @@
 {
- "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/huime180/4k_anime/main/jar/h/4k_anime_fty_merged.6f858fceea4e9e445812f652d8bb96de.jar;md5;6f858fceea4e9e445812f652d8bb96de",
+ "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/huime180/4k_anime/main/jar/h/4k_anime_fty_merged.3bb5ceb5de6986e7dacc0cb4aad91afe.jar;md5;3bb5ceb5de6986e7dacc0cb4aad91afe",
  "wallpaper": "https://动态壁纸.饭.eu.org/",
  "sites": [
   {
    "key": "点我切源",
-   "name": "片单┃ <修复夸父扫码>",
+   "name": "片单┃ <修复嘟嘟>",
    "type": 3,
    "api": "csp_DouDouGuard",
    "indexs": 1,
@@ -50,7 +50,7 @@
    "timeout": 30,
    "searchable": 1,
    "quickSearch": 1,
-   "changeable": 1,
+   "changeable": 0,
    "ext": {
     "Cloud-drive": "tvfan/Cloud-drive.txt"
    }
@@ -280,28 +280,17 @@
    "timeout": 10,
    "searchable": 1,
    "quickSearch": 1,
-   "changeable": 0
+   "changeable": 1
   },
   {
-   "key": "奥特",
-   "name": "🏝奥特┃多线",
+   "key": "皮蛋",
+   "name": "🏝皮蛋┃多线",
    "type": 3,
-   "api": "csp_AueteGuard",
+   "api": "csp_PianDiGuard",
    "timeout": 10,
    "searchable": 1,
    "quickSearch": 1,
    "changeable": 1
-  },
-  {
-   "key": "新6V",
-   "name": "🧲新6V┃磁力",
-   "type": 3,
-   "api": "csp_SixVGuard",
-   "timeout": 10,
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0,
-   "ext": "https://www.xb6v.com/"
   },
   {
    "key": "AiDj",
@@ -317,6 +306,17 @@
    "quickSearch": 1,
    "searchable": 1,
    "changeable": 0
+  },
+  {
+   "key": "新6V",
+   "name": "🧲新6V┃磁力",
+   "type": 3,
+   "api": "csp_SixVGuard",
+   "timeout": 10,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 0,
+   "ext": "https://www.xb6v.com/"
   },
   {
    "key": "Dm84",
@@ -695,5 +695,5 @@
  ],
  "_说明": "饭太硬官方配置（自动解析） + 4k_anime 线路（插在「我的云盘」之后）",
  "_4k动漫": "目录来自 https://huime180.github.io/4k_anime/anime.json（站点不含解析）；详情/播放经 Init.loader() 转发给 jar 里饭太硬原生的夸克解析（夸克登录见「我的云盘」）。本文件由 src/fetch_fty.py 自动生成。",
- "_generated_at": "2026-11-30 15:18:46 UTC"
+ "_generated_at": "2026-12-07 14:57:42 UTC"
 }
