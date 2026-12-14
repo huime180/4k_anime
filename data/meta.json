@@ -13979,5 +13979,10 @@
   "details": true,
   "match": 1.0,
   "keyword": "星之梦"
+ },
+ "克雷瓦提斯": {
+  "bgm_id": null,
+  "image": "",
+  "miss": true
  }
 }
