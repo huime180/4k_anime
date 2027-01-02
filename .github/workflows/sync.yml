@@ -1,0 +1,112 @@
+name: 同步表格并发布
+
+on:
+  schedule:
+    # 每天 04:00 UTC（北京 12:00）自动同步一次表格
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - "src/**"
+      - "spider/**"          # 改了 spider 源码就重建合并 jar（否则不触发任何运行）
+      - ".github/workflows/sync.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-4k-anime
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装可选的繁简转换依赖（装不上会自动跳过，不影响其它步骤）
+        run: pip install -r requirements.txt
+        continue-on-error: true
+
+      - name: 同步在线表格
+        run: python3 src/sync_table.py
+
+      - name: 补全封面与详情（Bangumi：年份/地区/导演/演员/简介）
+        run: python3 src/enrich.py --jobs 4
+        continue-on-error: true
+
+      - name: 合集条目改指二级目录（默认只匿名列两级目录，几秒完成）
+        run: python3 src/subfolder.py
+        continue-on-error: true
+
+      - name: 跟随饭太硬官方 jar 重建合并 jar（拿不到就保持现有 jar）
+        run: |
+          # 官方 jar 伪装成 .jpg，这里校验 md5 并解包到 work/merge/fty；
+          # 同步失败或工具链缺失时不覆盖已有 jar，保证配置永远可用。
+          if python3 src/fetch_upstream_jar.py; then
+            bash build_spider.sh || echo "⚠️ 重建失败，保留现有 jar"
+          else
+            echo "⚠️ 上游 jar 同步失败，保留现有 jar"
+          fi
+
+      # 注意顺序：先重建 jar，再生成配置 —— 配置里写的 `;md5;<jar的md5>`
+      # 必须对应刚构建出来的 jar，否则 App 每次都会判定缓存失效。
+      - name: 解析饭太硬官方配置并插入 4k动漫线路
+        env:
+          DATA_BASE: ${{ vars.DATA_BASE }}
+        continue-on-error: true
+        run: |
+          # 抓不到时脚本会保留现有配置不覆盖，所以这里失败不影响 App
+          python3 src/fetch_fty.py
+
+      - name: 补全动漫类型（Bangumi 标签，只抓缺类型的条目）
+        run: python3 src/fetch_genres.py --jobs 4
+        continue-on-error: true
+
+      - name: 导出静态数据（anime.json 带封面+详情、meta.json、占位封面）
+        env:
+          DATA_BASE: ${{ vars.DATA_BASE }}
+        run: python3 src/export_data.py
+
+      - name: 生成首页（浅色番剧浏览站）
+        run: python3 src/build_web.py
+
+      - name: 配置自检（配置里的 csp_X 必须在 jar 里有）
+        run: python3 src/check_config.py
+
+      - name: 提交数据变更（定时同步强推，普通提交保留历史）
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            note="（无变化）"
+          else
+            note=""
+          fi
+          stamp="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            # 定时自动同步：用没有父提交的临时分支提交，再强推到 main，
+            # 远端历史只保留最新一次同步提交，仓库不会因为每天更新而变大。
+            git checkout --orphan sync-main-tmp
+            git add -A
+            git commit -m "chore(sync): 同步表格 $stamp$note"
+            git push --force origin HEAD:main
+            echo "已强制推送单提交：$stamp$note"
+          else
+            # 手动触发 / push 触发的同步：正常提交并正常推送，保留历史。
+            if [ -z "$note" ]; then
+              git commit -m "chore(sync): 同步表格 $stamp"
+              git push origin HEAD:main
+              echo "已普通提交：$stamp"
+            else
+              echo "无变化，跳过普通提交"
+            fi
+          fi

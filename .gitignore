@@ -1,0 +1,38 @@
+# 本地私密配置（含夸克 Cookie），绝不提交
+config.json
+.env
+*.local.json
+
+# 运行期缓存
+data/cache/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+
+# 本地调试产物
+work/
+yh_*.json
+*.tmp
+
+# spider 构建产物（只保留 jar/ 下的成品）
+spider/out/
+spider/dex/
+spider/jarbuild/
+spider/*.jar
+work/merge/
+qs.txt
+srv.log
+spider/verify/
+spider/merged/
+spider/pack/
+spider/renamed/
+spider/out/
+spider/dex/
+spider/pack/
+spider/testout/
+
+# jar 历史副本：只保留最近几个（由 build_spider.sh 自己裁剪后提交）
+
+# 构建产物（只提交 jar/h/<内容md5>.jar，配置引用的就是它）
+jar/4k_anime_fty_merged.jar

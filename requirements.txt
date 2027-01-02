@@ -1,0 +1,5 @@
+# 本项目除下面这个可选的繁简转换库外，只用 Python 3.9+ 标准库
+# （json / urllib / zlib / struct …）；它装不上时 enrich.py 会自动跳过繁转简。
+#   * zhconv：把 Bangumi 别名里的繁体转成简体，提升番名匹配率
+#   * curl 是系统命令，仅在某些网络下作为 HTTPS 兜底，不装也能跑
+zhconv>=1.4,<2
